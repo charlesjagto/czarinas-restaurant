@@ -1,63 +1,49 @@
 {% extends "base.html" %}
-{% block title %}Contact Us | Czarina's{% endblock %}
+{% from "_macros.html" import render_field, icon %}
+
+{% block title %}Contact Us — Czarina's Restaurant{% endblock %}
+{% block meta_description %}Get in touch with Czarina's Restaurant in Marikina City — send a message, call us, or find us on the map. Open daily 9 AM–10 PM.{% endblock %}
 
 {% block content %}
-<section class="animate-fade mt-5 pt-4">
-  <div class="container">
-    <h1 class="text-center mb-4">Contact Us</h1>
+<section class="page-section">
+  <h1 class="section-title">Contact Us</h1>
+  <p class="lead text-center mb-5">Questions, events, or feedback — we'd love to hear from you.</p>
 
-    <!-- Flash messages -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        {% for category, message in messages %}
-          <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-            {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-          </div>
-        {% endfor %}
-      {% endif %}
-    {% endwith %}
-
-    <form method="POST" action="{{ url_for('contact.contact') }}" class="contact-form mt-4">
-      {{ form.hidden_tag() }}
-
-      <div class="mb-3">
-        {{ form.name.label(class="form-label") }}
-        {{ form.name(class="form-control", placeholder="Your Name") }}
-        {% for error in form.name.errors %}
-          <div class="text-danger small">{{ error }}</div>
-        {% endfor %}
+  <div class="row g-4 justify-content-center">
+    <div class="col-lg-5">
+      <div class="contact-info-card">
+        <h2 class="h4 mb-3">Find Us</h2>
+        <p>{{ icon('pin', 18) }} <a href="{{ restaurant.maps_url }}" target="_blank" rel="noopener">{{ restaurant.street }}, {{ restaurant.city }}</a></p>
+        <p>{{ icon('phone', 18) }} <a href="tel:{{ restaurant.phone_tel }}">{{ restaurant.phone_display }}</a></p>
+        <p>{{ icon('clock', 18) }} {{ restaurant.hours_display }}</p>
+        <div class="map-embed mt-3">
+          <iframe src="{{ restaurant.maps_embed }}" title="Map showing the location of {{ restaurant.name }}"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
       </div>
+    </div>
 
-      <div class="mb-3">
-        {{ form.email.label(class="form-label") }}
-        {{ form.email(class="form-control", placeholder="Your Email") }}
-        {% for error in form.email.errors %}
-          <div class="text-danger small">{{ error }}</div>
-        {% endfor %}
-      </div>
+    <div class="col-lg-6">
+      <form method="POST" action="{{ url_for('contact.contact') }}" class="styled-form" novalidate>
+        {{ form.hidden_tag() }}
 
-      <div class="mb-3">
-        {{ form.subject.label(class="form-label") }}
-        {{ form.subject(class="form-control", placeholder="Subject") }}
-        {% for error in form.subject.errors %}
-          <div class="text-danger small">{{ error }}</div>
-        {% endfor %}
-      </div>
+        {% if form.errors %}
+        <div class="alert alert-danger" role="alert">
+          Please correct the highlighted fields below and try again.
+        </div>
+        {% endif %}
 
-      <div class="mb-3">
-        {{ form.message.label(class="form-label") }}
-        {{ form.message(class="form-control", rows=5, placeholder="Your Message") }}
-        {% for error in form.message.errors %}
-          <div class="text-danger small">{{ error }}</div>
-        {% endfor %}
-      </div>
+        {{ render_field(form.name, placeholder="Your Name", autocomplete="name") }}
+        {{ render_field(form.email, placeholder="Your Email", type="email", autocomplete="email") }}
+        {{ render_field(form.subject, placeholder="Subject") }}
+        {{ render_field(form.message, rows=5, placeholder="Your Message") }}
 
-      <div class="text-center">
-        <button type="submit" class="btn btn-primary px-4">Send Message</button>
-        <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary ms-2">Back to Home</a>
-      </div>
-    </form>
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary px-4">Send Message</button>
+          <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary ms-2">Back to Home</a>
+        </div>
+      </form>
+    </div>
   </div>
 </section>
 {% endblock %}

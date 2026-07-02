@@ -1,77 +1,39 @@
 {% extends "base.html" %}
-{% block title %}Reservation{% endblock %}
+{% from "_macros.html" import render_field %}
+
+{% block title %}Reserve a Table — Czarina's Restaurant{% endblock %}
+{% block meta_description %}Book a table at Czarina's Restaurant in Marikina City. Open daily 9 AM–10 PM. Reserve online in under a minute.{% endblock %}
 
 {% block content %}
-<section class="reservation-section animate-fade">
-  <div class="container">
-    <h2 class="text-center mb-4" style="color: var(--primary-color); font-family: 'Playfair Display', serif;">
-      Reserve a Table
-    </h2>
+<section class="page-section narrow-section">
+  <h1 class="section-title">Reserve a Table</h1>
+  <p class="lead text-center mb-4">{{ restaurant.hours_display }} · Parties of 1–50 welcome.</p>
 
-    <!-- Reservation Form -->
-    <form method="POST" action="{{ url_for('reservation.reservation') }}">
-      {{ form.hidden_tag() }}
-      <div class="row g-3 reservation-form" novalidate>
+  {% if form.errors %}
+  <div class="alert alert-danger" role="alert">
+    Please correct the highlighted fields below and submit again.
+  </div>
+  {% endif %}
 
-        <!-- Name -->
-        <div class="col-md-6">
-          <label for="name" class="form-label">Full Name</label>
-          <input type="text" id="name" name="name" class="form-control"
-                 placeholder="Enter your full name" required>
-        </div>
-
-        <!-- Email -->
-        <div class="col-md-6">
-          <label for="email" class="form-label">Email</label>
-          <input type="email" id="email" name="email" class="form-control"
-                 placeholder="Enter your email" required>
-        </div>
-
-        <!-- Phone -->
-        <div class="col-md-6">
-          <label for="phone" class="form-label">Phone Number</label>
-          <input type="text" id="phone" name="phone" class="form-control"
-                 placeholder="09XXXXXXXXX" required>
-        </div>
-
-        <!-- Guests -->
-        <div class="col-md-6">
-          <label for="guests" class="form-label">Number of Guests</label>
-          <input type="number" id="guests" name="guests" class="form-control"
-                 min="1" required>
-        </div>
-
-        <!-- Date -->
-        <div class="col-md-6">
-          <label for="date" class="form-label">Date</label>
-          <input type="date" id="date" name="date" class="form-control" required>
-        </div>
-
-        <!-- Time -->
-        <div class="col-md-6">
-          <label for="time" class="form-label">Time</label>
-          <input type="time" id="time" name="time" class="form-control" required>
-        </div>
-
-        <!-- Note -->
-        <div class="col-12">
-          <label for="note" class="form-label">Special Requests</label>
-          <textarea id="note" name="note" class="form-control" rows="3"
-                    placeholder="Let us know if you have any preferences or allergies..."></textarea>
-        </div>
-
-        <!-- Submit Button -->
-        <div class="col-12 text-center mt-3">
-          <button type="submit" class="btn btn-primary px-4">Submit Reservation</button>
-        </div>
-      </div>
-    </form>
-
-    <!-- Navigation Buttons -->
-    <div class="text-center mt-5">
-      <a href="{{ url_for('main.menu') }}" class="btn btn-outline-primary me-2">View Menu</a>
-      <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary">Back to Home</a>
+  <form method="POST" action="{{ url_for('reservation.reservation') }}" class="styled-form" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row gx-3">
+      <div class="col-md-6">{{ render_field(form.name, placeholder="Enter your full name", autocomplete="name") }}</div>
+      <div class="col-md-6">{{ render_field(form.email, placeholder="you@example.com", type="email", autocomplete="email") }}</div>
+      <div class="col-md-6">{{ render_field(form.phone, placeholder="09XX XXX XXXX", type="tel", autocomplete="tel") }}</div>
+      <div class="col-md-6">{{ render_field(form.guests, placeholder="2", min=1, max=50) }}</div>
+      <div class="col-md-6">{{ render_field(form.date, min=today) }}</div>
+      <div class="col-md-6">{{ render_field(form.time, min=opening, max=last_seating) }}</div>
+      <div class="col-12">{{ render_field(form.note, rows=3, placeholder="Preferences, allergies, or a special occasion...") }}</div>
     </div>
+    <div class="text-center mt-2">
+      {{ form.submit(class="btn btn-primary px-4") }}
+    </div>
+  </form>
+
+  <div class="text-center mt-4">
+    <a href="{{ url_for('main.menu') }}" class="btn btn-outline-primary me-2">View Menu</a>
+    <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary">Back to Home</a>
   </div>
 </section>
 {% endblock %}

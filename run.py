@@ -1,11 +1,9 @@
+import os
+
 from app import create_app
-from app.extensions import db
 
 app = create_app()
 
-# Automatically create tables if they don't exist
-with app.app_context():
-    db.create_all()
-
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Debug defaults to on for local development; set FLASK_DEBUG=0 to disable.
+    app.run(debug=os.environ.get("FLASK_DEBUG", "1") == "1")

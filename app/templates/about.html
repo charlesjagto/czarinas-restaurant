@@ -1,27 +1,33 @@
 {% extends "base.html" %}
-{% block title %}About Us{% endblock %}
+
+{% block title %}About Us — Czarina's Restaurant{% endblock %}
+{% block meta_description %}The story of Czarina's — a family-owned restaurant in Marikina City blending Filipino tradition with modern culinary artistry.{% endblock %}
 
 {% block content %}
-<section class="about-section animate-fade">
-  <div class="container">
-    <h1 class="text-center mb-4">About Czarina's</h1>
-    <p class="lead text-center">
-      Czarina’s is a family-owned restaurant known for its elegant atmosphere and fine dining experience.
-      We bring together the flavors of tradition and modern culinary artistry.
-    </p>
+<section class="page-section">
+  <h1 class="section-title">About Czarina's</h1>
+  <p class="lead text-center">
+    Czarina's is a family-owned restaurant known for its elegant atmosphere and fine dining experience.
+    We bring together the flavors of tradition and modern culinary artistry.
+  </p>
 
-    <div class="row mt-5 align-items-center">
-      <div class="col-md-6 mb-4">
-        <h3 class="mb-3" style="color: var(--primary-color);">Our Story</h3>
-        <p>
-          Founded in 2025, Czarina’s started as a passion project and quickly grew into a premium dining
-          destination. We believe in using only the freshest ingredients to craft memorable dishes served in
-          a space that blends modern design with timeless Filipino warmth.
-        </p>
-      </div>
-      <div class="col-md-6 mb-4 text-center">
-        <img src="{{ url_for('static', filename='images/outdoor1.jpg') }}" alt="Czarina’s outdoor dining area" class="img-fluid rounded shadow" loading="lazy" style="max-height: 350px; object-fit: cover;">
-      </div>
+  <div class="row mt-5 align-items-center g-4">
+    <div class="col-md-6">
+      <h2 class="h3 about-heading">Our Story</h2>
+      <p>
+        Founded in 2025, Czarina's started as a passion project and quickly grew into a premium dining
+        destination. We believe in using only the freshest ingredients to craft memorable dishes served in
+        a space that blends modern design with timeless Filipino warmth.
+      </p>
+      <p>
+        From our signature Pistachio Kare-Kare to all-day silog brunches, every plate carries
+        the flavors we grew up with — refined, but never far from home.
+      </p>
+    </div>
+    <div class="col-md-6 text-center">
+      <img src="{{ url_for('static', filename='images/outdoor1.webp') }}"
+           alt="Czarina's outdoor dining area" class="img-fluid rounded-4 shadow about-photo"
+           width="800" height="1199" loading="lazy">
     </div>
   </div>
 </section>

@@ -1,12 +1,14 @@
-from flask import Blueprint, render_template, flash, redirect, url_for
+from datetime import date
+
+from flask import Blueprint, render_template, redirect, url_for
 from app.extensions import db
 from app.models import Reservation
-from app.forms.reservation_form import ReservationForm
+from app.forms.reservation_form import ReservationForm, OPENING_TIME, LAST_SEATING
 
-# Blueprint with URL prefix
-reservation_bp = Blueprint('reservation', __name__, url_prefix='/reservation')
+reservation_bp = Blueprint("reservation", __name__, url_prefix="/reservation")
 
-@reservation_bp.route('/', methods=['GET', 'POST'])
+
+@reservation_bp.route("/", methods=["GET", "POST"])
 def reservation():
     form = ReservationForm()
 
@@ -16,14 +18,18 @@ def reservation():
             email=form.email.data,
             phone=form.phone.data,
             guests=form.guests.data,
-            date=form.date.data.strftime('%Y-%m-%d'),
-            time=form.time.data.strftime('%H:%M'),
-            message=form.note.data  # note field maps to DB's message
+            date=form.date.data,
+            time=form.time.data,
+            message=form.note.data,
         )
         db.session.add(new_reservation)
         db.session.commit()
+        return redirect(url_for("main.success"))
 
-        flash("Your reservation has been successfully submitted!", "success")
-        return redirect(url_for('main.success'))
-
-    return render_template('reservation.html', form=form)
+    return render_template(
+        "reservation.html",
+        form=form,
+        today=date.today().isoformat(),
+        opening=OPENING_TIME.strftime("%H:%M"),
+        last_seating=LAST_SEATING.strftime("%H:%M"),
+    )

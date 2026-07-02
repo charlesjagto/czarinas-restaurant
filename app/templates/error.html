@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ heading }} — Czarina's Restaurant{% endblock %}
+
+{% block content %}
+<section class="page-section narrow-section text-center">
+  <div class="success-card mx-auto">
+    <p class="error-code" aria-hidden="true">{{ code }}</p>
+    <h1 class="h2 success-heading">{{ heading }}</h1>
+    <p class="lead mb-4">{{ message }}</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="{{ url_for('main.index') }}" class="btn btn-primary px-4">Back to Home</a>
+      <a href="{{ url_for('main.menu') }}" class="btn btn-outline-secondary px-4">View Menu</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
