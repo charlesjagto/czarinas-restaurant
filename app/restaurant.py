@@ -19,7 +19,7 @@ RESTAURANT = {
     "price_range": "₱₱",
     "cuisine": "Filipino",
     "maps_url": "https://www.google.com/maps/search/?api=1&query=Bacolod+Street+San+Roque+Marikina+City",
-    "maps_embed": "https://maps.google.com/maps?q=Bacolod%20Street%20San%20Roque%20Marikina%20City&z=16&output=embed",
+    "maps_embed": "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sBacolod+Street+San+Roque+Marikina+City!6i16",
     "facebook": "#",
     "instagram": "#",
     "tiktok": "#",
