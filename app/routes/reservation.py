@@ -4,6 +4,7 @@ from flask import Blueprint, render_template, redirect, url_for
 from app.extensions import db
 from app.models import Reservation
 from app.forms.reservation_form import ReservationForm, OPENING_TIME, LAST_SEATING
+from app.notify import notify_reservation
 
 reservation_bp = Blueprint("reservation", __name__, url_prefix="/reservation")
 
@@ -24,6 +25,7 @@ def reservation():
         )
         db.session.add(new_reservation)
         db.session.commit()
+        notify_reservation(new_reservation)
         return redirect(url_for("main.success"))
 
     return render_template(

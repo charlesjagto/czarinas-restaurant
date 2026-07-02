@@ -74,6 +74,7 @@ def robots():
     lines = [
         "User-agent: *",
         "Allow: /",
+        "Disallow: /admin",
         f"Sitemap: {url_for('main.sitemap', _external=True)}",
     ]
     return Response("\n".join(lines), mimetype="text/plain")

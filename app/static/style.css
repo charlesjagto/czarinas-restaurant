@@ -747,6 +747,41 @@ footer::before {
 }
 
 /* ======================================
+   ADMIN DASHBOARD
+   ====================================== */
+.admin-subheading {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.admin-table {
+    background: #fff;
+}
+
+.admin-note {
+    max-width: 260px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.admin-login-form {
+    max-width: 420px;
+}
+
+.admin-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.admin-message-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow-card);
+}
+
+/* ======================================
    BACK TO TOP
    ====================================== */
 #backToTop {

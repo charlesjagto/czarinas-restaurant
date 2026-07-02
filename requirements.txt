@@ -4,6 +4,13 @@ Flask-WTF>=1.2
 Flask-Migrate>=4.1
 WTForms>=3.2
 email-validator>=2.3
+python-dotenv>=1.0
+
+# Production WSGI server (used by the Render deployment)
+gunicorn>=23.0
 
 # Only needed for the image compression utility (scripts/compress_images.py)
 Pillow>=11.0
+
+# Development / testing
+pytest>=8.0

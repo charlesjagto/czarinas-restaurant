@@ -9,9 +9,11 @@ from flask_migrate import Migrate
 migrate = Migrate()
 
 
-def create_app():
+def create_app(config_overrides=None):
     app = Flask(__name__)
     app.config.from_object("config.Config")
+    if config_overrides:
+        app.config.update(config_overrides)
 
     from config import Config
 
@@ -33,10 +35,12 @@ def create_app():
     from app.routes.main import main_bp
     from app.routes.contact import contact_bp
     from app.routes.reservation import reservation_bp
+    from app.routes.admin import admin_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(contact_bp)
     app.register_blueprint(reservation_bp)
+    app.register_blueprint(admin_bp)
 
     from app.restaurant import RESTAURANT
 
@@ -90,9 +94,25 @@ def create_app():
             print(f"#{m.id} {m.name} <{m.email}> — {m.subject}: {m.message}")
 
     @app.after_request
-    def add_cache_headers(response):
+    def add_headers(response):
         if response.cache_control.max_age is None and "/static/" in request.path:
             response.cache_control.max_age = 31536000  # 1 year
+            return response
+
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; "
+            "script-src 'self' https://cdn.jsdelivr.net; "
+            "style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com 'unsafe-inline'; "
+            "font-src https://fonts.gstatic.com; "
+            "img-src 'self' data:; "
+            "frame-src https://www.google.com; "
+            "base-uri 'self'; form-action 'self'; object-src 'none'; "
+            "frame-ancestors 'self'",
+        )
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
         return response
 
     return app
