@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<section class="about-section animate-fade">
+  <div class="container">
+    <h1 class="text-center mb-4">About Czarina's</h1>
+    <p class="lead text-center">
+      Czarina’s is a family-owned restaurant known for its elegant atmosphere and fine dining experience.
+      We bring together the flavors of tradition and modern culinary artistry.
+    </p>
+
+    <div class="row mt-5 align-items-center">
+      <div class="col-md-6 mb-4">
+        <h3 class="mb-3" style="color: var(--primary-color);">Our Story</h3>
+        <p>
+          Founded in 2025, Czarina’s started as a passion project and quickly grew into a premium dining
+          destination. We believe in using only the freshest ingredients to craft memorable dishes served in
+          a space that blends modern design with timeless Filipino warmth.
+        </p>
+      </div>
+      <div class="col-md-6 mb-4 text-center">
+        <img src="{{ url_for('static', filename='images/outdoor1.jpg') }}" alt="Czarina’s outdoor dining area" class="img-fluid rounded shadow" loading="lazy" style="max-height: 350px; object-fit: cover;">
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ title or "Success" }} | Czarina's{% endblock %}
+
+{% block content %}
+<section class="success-section animate-fade text-center" style="padding: 80px 0;">
+  <div class="container">
+    <div class="success-card mx-auto p-5 rounded shadow-sm" style="max-width: 600px; background-color: #fff;">
+      
+      <!-- Dynamic Icon -->
+      <div class="icon-circle mx-auto mb-4" style="
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          background-color: var(--primary-color, #6c63ff);
+          display: flex;
+          justify-content: center;
+          align-items: center;">
+        <i class="{{ icon or 'fa-solid fa-check' }} fa-2x text-white"></i>
+      </div>
+
+      <!-- Dynamic Title + Message -->
+      <h2 class="fw-bold mb-3" style="color: var(--primary-color, #6c63ff); font-family: 'Playfair Display', serif;">
+        {{ heading or "Action Successful!" }}
+      </h2>
+      <p class="lead mb-4">
+        {{ message or "Your request has been completed successfully." }}
+      </p>
+
+      <!-- Buttons -->
+      <div class="d-flex justify-content-center gap-3">
+        {% if primary_button %}
+          <a href="{{ primary_button.href }}" class="btn btn-primary px-4">{{ primary_button.text }}</a>
+        {% endif %}
+        <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary px-4">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

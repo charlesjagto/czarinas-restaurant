@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Welcome to Czarina's{% endblock %}
+
+{% block content %}
+<section class="hero animate-fade">
+  <div class="hero-content">
+    <h1 class="display-4">Welcome to Czarina's</h1>
+    <p class="lead">Elegant Flavors. Timeless Moments.</p>
+    <a href="{{ url_for('reservation.reservation') }}" class="btn btn-primary mt-3">Reserve a Table</a>
+    <a href="{{ url_for('main.menu') }}" class="btn btn-outline-light mt-3 ms-2">View Menu</a>
+  </div>
+</section>
+
+<section class="menu-section animate-fade">
+  <h2 class="menu-title">Featured Dishes</h2>
+  <div class="row text-center">
+    <div class="col-md-4 mb-4">
+      <div class="menu-card">
+        <img src="{{ url_for('static', filename='images/featuredish/Fried_Sinigang_na_Salmon.webp') }}" class="equal-image" alt="Sinigang Salmon" loading="lazy">
+        <h5>Fried Sinigang na Salmon</h5>
+        <p>₱625</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="menu-card">
+        <img src="{{ url_for('static', filename='images/featuredish/Czarinas_Pistachio_Kare_Kare.webp') }}" class="equal-image" alt="Pistachio Kare-Kare" loading="lazy">
+        <h5>Czarina's Pistachio Kare Kare</h5>
+        <p>₱920</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="menu-card">
+        <img src="{{ url_for('static', filename='images/featuredish/Bistek_Beef_Belly.webp') }}" class="equal-image" alt="Bistek Beef Belly" loading="lazy">
+        <h5>Bistek Beef Belly</h5>
+        <p>₱680</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================
+     💫 FEATURED MOMENTS SECTION
+     ====================================== -->
+<section class="feature-section animate-fade">
+  <div class="container">
+    <h2 class="feature-title">Recent Diners & Moments</h2>
+    <p class="lead text-center mb-5">A glimpse of our happy guests and memorable dining experiences at Czarina’s.</p>
+
+    <div class="row justify-content-center g-4">
+      <div class="col-md-5">
+        <div class="feature-card">
+          <img src="{{ url_for('static', filename='images/dinersandmoments/guest1.webp') }}" alt="Guests dining" class="feature-img">
+          <div class="feature-text">
+            <h5>Elegant Dinner Night</h5>
+            <p>Our guests enjoying a cozy evening with our signature Pistachio Kare-Kare and wine pairing.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-5">
+        <div class="feature-card">
+          <img src="{{ url_for('static', filename='images/dinersandmoments/guest2.webp') }}" alt="Friends dinner" class="feature-img">
+          <div class="feature-text">
+            <h5>Family Celebration</h5>
+            <p>Another wonderful celebration — laughter, good food, and timeless memories shared at Czarina’s.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

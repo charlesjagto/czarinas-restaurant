@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Reservation Successful | Czarina's{% endblock %}
+
+{% block content %}
+<section class="success-section animate-fade text-center" style="padding: 80px 0;">
+  <div class="container">
+    <div class="success-card mx-auto p-5 rounded shadow-sm" style="max-width: 600px; background-color: #fff;">
+      <div class="icon-circle mx-auto mb-4" style="
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          background-color: var(--primary-color, #6c63ff);
+          display: flex;
+          justify-content: center;
+          align-items: center;">
+        <i class="fa-solid fa-check fa-2x text-white"></i>
+      </div>
+
+      <h2 class="fw-bold mb-3" style="color: var(--primary-color, #6c63ff); font-family: 'Playfair Display', serif;">
+        Reservation Confirmed!
+      </h2>
+      <p class="lead mb-4">
+        Thank you for reserving a table with us. A confirmation has been recorded, and we look forward to serving you soon.
+      </p>
+
+      <div class="d-flex justify-content-center gap-3">
+        <a href="{{ url_for('main.menu') }}" class="btn btn-primary px-4">View Menu</a>
+        <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary px-4">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

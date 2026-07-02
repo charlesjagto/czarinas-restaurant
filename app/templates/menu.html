@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Our Menu | Czarina's{% endblock %}
+
+{% block content %}
+<section class="menu-section animate-fade text-center">
+  <div class="container">
+    <h1 class="menu-title mb-4">Our Menu</h1>
+    <p class="lead mb-5">Discover our carefully crafted selections — category by category.</p>
+
+    <!-- CATEGORY SELECT BUTTONS -->
+    <div class="menu-filter mb-5">
+      <button class="filter-btn active" data-category="pizza">Pizzas</button>
+      <button class="filter-btn" data-category="mains">Mains</button>
+      <button class="filter-btn" data-category="starters">Starters</button>
+      <button class="filter-btn" data-category="salads">Salads</button>
+      <button class="filter-btn" data-category="pasta">Pastas</button>
+      <button class="filter-btn" data-category="brunch">All Day Brunch</button>
+    </div>
+
+    <!-- PIZZAS -->
+    <div class="menu-category-block" data-category="pizza">
+      <h2 class="category-title">Pizzas</h2>
+      <div class="custom-carousel" data-category="pizza" data-interval="4500" aria-label="Pizzas carousel">
+        <button class="carousel-btn prev" aria-label="Previous pizza" type="button">&#10094;</button>
+        <div class="carousel-track" role="list">
+          <img loading="lazy" src="{{ url_for('static', filename='images/pizzas/Czas_Hawaiian_Pizza.webp') }}" alt="Cza’s Hawaiian Pizza" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/pizzas/Mestiza_Pizza.webp') }}" alt="Mestiza Pizza" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/pizzas/Cziczig_Pizza.webp') }}" alt="Cziczig Pizza" role="listitem">
+        </div>
+        <button class="carousel-btn next" aria-label="Next pizza" type="button">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- MAINS -->
+    <div class="menu-category-block" data-category="mains" style="display: none;">
+      <h2 class="category-title mt-5">Mains</h2>
+      <div class="custom-carousel" data-category="mains" data-interval="4200" aria-label="Mains carousel">
+        <button class="carousel-btn prev" aria-label="Previous main" type="button">&#10094;</button>
+        <div class="carousel-track" role="list">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Bagnet_Binagoongan_Pistachio_Kare_Kare.webp') }}" alt="Bagnet Binagoongan Pistachio Kare Kare" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Bistek_Beef_Belly.webp') }}" alt="Bistek Beef Belly" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Crispy_Tadyang_Pares.webp') }}" alt="Crispy Tadyang Pares" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Czarinas_Pistachio_Kare_Kare.webp') }}" alt="Czarina's Pistachio Kare Kare" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Cziczig!.webp') }}" alt="Cziczig!" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Fried_Pomfret_Fish.webp') }}" alt="Fried Pomfret Fish" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Fried_Pork_&_Chicken_Adobo.webp') }}" alt="Fried Pork & Chicken Adobo" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Fried_Sinigang_na_Salmon.webp') }}" alt="Fried Sinigang na Salmon" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Ginataang_Batangas_Caldereta.webp') }}" alt="Ginataang Batangas Caldereta" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Pepper_Steak_and_Gravy_Fried_Rice_Bowl.webp') }}" alt="Pepper Steak and Gravy Fried Rice Bowl" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Pork_Pata_Kan_dios.webp') }}" alt="Pork Pata Kan Dios" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Seared_Salmon_Florentine.webp') }}" alt="Seared Salmon Florentine" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Spring_Chicken_Inasal.webp') }}" alt="Spring Chicken Inasal" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Sweet_and_Sour_Pork_Crispy_Pata.webp') }}" alt="Sweet and Sour Pork Crispy Pata" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/mains/Thick_Cut_Pork_Belly_Inasal_w_Ensalada.webp') }}" alt="Thick Cut Pork Belly Inasal w/ Ensalada" role="listitem">
+        </div>
+        <button class="carousel-btn next" aria-label="Next main" type="button">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- STARTERS -->
+    <div class="menu-category-block" data-category="starters" style="display: none;">
+      <h2 class="category-title mt-5">Starters</h2>
+      <div class="custom-carousel" data-category="starters" data-interval="4600" aria-label="Starters carousel">
+        <button class="carousel-btn prev" aria-label="Previous starter" type="button">&#10094;</button>
+        <div class="carousel-track" role="list">
+          <img loading="lazy" src="{{ url_for('static', filename='images/starters/Calamares_Fritos.webp') }}" alt="Calamares Fritos" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/starters/Cza_Cza_Crispy_Spring_Rolls.webp') }}" alt="Cza Cza Crispy Spring Rolls" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/starters/Mini_Okay.webp') }}" alt="Mini Okay" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/starters/Soft Rolls_&_Homemade_Dips.webp') }}" alt="Soft Rolls & Homemade Dips" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/starters/Tita_Chips_Platter.webp') }}" alt="Tita Chips Platter" role="listitem">
+        </div>
+        <button class="carousel-btn next" aria-label="Next starter" type="button">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- SALADS -->
+    <div class="menu-category-block" data-category="salads" style="display: none;">
+      <h2 class="category-title">Salads</h2>
+      <div class="custom-carousel" data-category="salads" data-interval="4500" aria-label="Salads carousel">
+        <button class="carousel-btn prev" aria-label="Previous salad" type="button">&#10094;</button>
+        <div class="carousel-track" role="list">
+          <img loading="lazy" src="{{ url_for('static', filename='images/salads/Czarina_s Salad.webp') }}" alt="Czarina's Salad" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/salads/Lumpiang_Sariwa_Roll_Ups.webp') }}" alt="Lumpiang Sariwa Roll Ups" role="listitem">
+        </div>
+        <button class="carousel-btn next" aria-label="Next salad" type="button">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- PASTAS -->
+    <div class="menu-category-block" data-category="pasta" style="display: none;">
+      <h2 class="category-title mt-5">Pastas</h2>
+      <div class="custom-carousel" data-category="pasta" data-interval="4600" aria-label="Pastas carousel">
+        <button class="carousel-btn prev" aria-label="Previous pasta" type="button">&#10094;</button>
+        <div class="carousel-track" role="list">
+          <img loading="lazy" src="{{ url_for('static', filename='images/pastanoodles/Aglio_Oglio_GML.webp') }}" alt="Aglio Oglio Gambas" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/pastanoodles/Bagnet_Carbonara.webp') }}" alt="Bagnet Carbonara" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/pastanoodles/Pistachio_Cream_Pesto_Pasta.webp') }}" alt="Pistachio Cream Pesto Pasta" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/pastanoodles/Mixed_Noodle_Palabok.webp') }}" alt="Mixed Noodle Palabok" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/pastanoodles/Pinoy_Spaghetti_&_Fried_Chicken.webp') }}" alt="Pinoy Spaghetti & Fried Chicken" role="listitem">
+        </div>
+        <button class="carousel-btn next" aria-label="Next pasta" type="button">&#10095;</button>
+      </div>
+    </div>
+
+    <!-- BRUNCH -->
+    <div class="menu-category-block" data-category="brunch" style="display: none;">
+      <h2 class="category-title mt-5">All Day Brunch</h2>
+      <div class="custom-carousel" data-category="brunch" data-interval="4700" aria-label="Brunch carousel">
+        <button class="carousel-btn prev" aria-label="Previous brunch" type="button">&#10094;</button>
+        <div class="carousel-track" role="list">
+          <img loading="lazy" src="{{ url_for('static', filename='images/brunch/Asuhos_Silog.webp') }}" alt="Asuhos Silog" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/brunch/Bibingka_French_Toast.webp') }}" alt="Bibingka French Toast" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/brunch/Chicken_Adobo_Pastil_Silog.webp') }}" alt="Chicken Adobo Pastil Silog" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/brunch/Longga_Krapow_Silog.webp') }}" alt="Longga Krapow Silog" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/brunch/Puto_Pancake.webp') }}" alt="Puto Pancake" role="listitem">
+          <img loading="lazy" src="{{ url_for('static', filename='images/brunch/Tapsilog.webp') }}" alt="Tapsilog" role="listitem">
+        </div>
+        <button class="carousel-btn next" aria-label="Next brunch" type="button">&#10095;</button>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{{ url_for('reservation.reservation') }}" class="btn btn-primary me-2">Reserve a Table</a>
+      <a href="{{ url_for('main.index') }}" class="btn btn-outline-primary">Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox Modal -->
+<div id="lightboxModal" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+  <button class="close" aria-label="Close lightbox">&times;</button>
+  <img class="lightbox-content" id="lightboxImage" alt="">
+  <div id="lightboxCaption" aria-live="polite"></div>
+</div>
+
+<!-- External carousel JS -->
+<script src="{{ url_for('static', filename='js/menu-carousel.js') }}" defer></script>
+
+<!-- Category Filter Script -->
+<script defer>
+  document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll(".filter-btn");
+    const sections = document.querySelectorAll(".menu-category-block");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const selected = btn.dataset.category;
+        sections.forEach(sec => {
+          if (sec.dataset.category === selected) {
+            sec.style.display = "block";
+            sec.classList.add("animate-fade");
+          } else {
+            sec.style.display = "none";
+            sec.classList.remove("animate-fade");
+          }
+        });
+      });
+    });
+  });
+</script>
+{% endblock %}
