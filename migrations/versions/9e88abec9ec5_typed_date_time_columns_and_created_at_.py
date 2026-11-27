@@ -19,6 +19,32 @@ depends_on = None
 def upgrade():
     conn = op.get_bind()
 
+    # Fresh database (e.g. a new deployment): no legacy tables to convert,
+    # so create both tables directly in their final shape and stop here.
+    if not sa.inspect(conn).has_table('reservations'):
+        op.create_table(
+            'contacts',
+            sa.Column('id', sa.Integer(), primary_key=True),
+            sa.Column('name', sa.String(length=100), nullable=False),
+            sa.Column('email', sa.String(length=120), nullable=False),
+            sa.Column('subject', sa.String(length=150), nullable=False),
+            sa.Column('message', sa.Text(), nullable=False),
+            sa.Column('created_at', sa.DateTime(), nullable=True),
+        )
+        op.create_table(
+            'reservations',
+            sa.Column('id', sa.Integer(), primary_key=True),
+            sa.Column('name', sa.String(length=100), nullable=False),
+            sa.Column('email', sa.String(length=120), nullable=False),
+            sa.Column('phone', sa.String(length=20), nullable=False),
+            sa.Column('date', sa.Date(), nullable=False),
+            sa.Column('time', sa.Time(), nullable=False),
+            sa.Column('guests', sa.Integer(), nullable=False),
+            sa.Column('message', sa.Text(), nullable=True),
+            sa.Column('created_at', sa.DateTime(), nullable=True),
+        )
+        return
+
     # Snapshot date/time values BEFORE the batch table-copy: SQLite gives
     # DATE/TIME columns numeric affinity, and the copy mangles ISO strings
     # ('2025-10-21' -> 2025). We rewrite the originals afterwards.
