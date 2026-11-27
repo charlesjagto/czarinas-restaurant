@@ -2,7 +2,7 @@ services:
   - type: web
     name: czarinas-restaurant
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: flask db upgrade && gunicorn "app:create_app()" --bind 0.0.0.0:$PORT
     envVars:
@@ -14,9 +14,3 @@ services:
         generateValue: true
       - key: ADMIN_PASSWORD
         sync: false
-      - key: DATABASE_URL
-        value: sqlite:////var/data/database.db
-    disk:
-      name: czarinas-data
-      mountPath: /var/data
-      sizeGB: 1
